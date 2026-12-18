@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mobasim"
+version = "0.1.0"
+description = "Bot-versus-bot battle arena simulation: heroes, item crafting, camps and gold, to see which team destroys the other's base first"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Sergio Arturo Iga Buitrón" }]
+requires-python = ">=3.11"
+dependencies = []
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment :: Simulation",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+mobasim = "mobasim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
